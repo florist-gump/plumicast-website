@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon-32.png?v=2">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#322B4C">
+    <meta name="theme-color" content="#FBD3B8">
+    <script src="./site.js"></script>
+    <link rel="stylesheet" href="./styles.css">
+    <title>Privacy | Plumicast</title>
+    <meta name="description" content="What data the Plumicast weather app uses, which services receive it, and what stays on your phone.">
+    <link rel="canonical" href="https://plumicast.app/privacy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://plumicast.app/privacy.html">
+    <meta property="og:title" content="Privacy Policy | Plumicast">
+    <meta property="og:description" content="What data the Plumicast weather app uses, which services receive it, and what stays on your phone.">
+    <meta property="og:image" content="https://plumicast.app/assets/og-image.png">
+</head>
+<body>
+    <header class="page-top">
+        <div class="container">
+            <nav class="nav">
+                <a href="./index.html">Plumicast</a>
+                <div class="nav-links">
+                    <a href="./terms.html">Terms</a>
+                    <a href="mailto:support@plumicast.app?subject=Plumicast%20support">Support</a>
+                </div>
+            </nav>
+            <h1>Privacy Policy</h1>
+        </div>
+    </header>
+    <main class="container page">
+        <p class="muted">Last updated: December 26, 2026</p>
+
+        <p>Plumicast is a weather app that turns the forecast into what to wear and what to take with you. It is built to need as little of your data as possible, and to keep what it does need on your device.</p>
+
+        <h2>The short version</h2>
+        <ul>
+            <li>No account. No sign up. No profile on our servers.</li>
+            <li>Plumicast does not run any servers that store personal data.</li>
+            <li>Your location, when you grant it, is used to fetch a forecast and is not stored by us.</li>
+            <li>Your saved places, preferences, and purchase status live on your device.</li>
+            <li>No analytics SDKs. No crash reporting SDKs. No advertising SDKs. No IDFA.</li>
+            <li>We do not sell or share personal data.</li>
+        </ul>
+
+        <h2>Information Plumicast uses</h2>
+
+        <h3>Location</h3>
+        <p>If you grant location permission, Plumicast reads your current coordinates so it can request the weather for where you are. Coordinates are sent to the services listed below only to return the weather, air quality, time zone and name of that point. We do not keep a record of them. You can use the app without sharing your location by searching for a place instead.</p>
+        <p>Plumicast asks for location permission at two levels:</p>
+        <ul>
+            <li><strong>When In Use:</strong> needed to show the forecast and clothes for where you are.</li>
+            <li><strong>Always:</strong> optional and only on iPhone and iPad, used only so that home screen widgets set to your current location follow you as you move. If you leave this off, they still refresh when you open the app and when iOS allows a background refresh.</li>
+        </ul>
+
+        <h3>Saved places, preferences, and app state</h3>
+        <p>The places you save, your settings (such as how warm you usually feel, units, time format, language), what is in your wardrobe, your activity plans, your settings for each sport and your answers about how your kit felt are stored only on your device. So is a count of the days you used the app, which only decides when to ask for a rating. None of this is uploaded to us. Uninstalling Plumicast removes the app's stored data. The record of a purchase in the system's secure storage can remain on the device.</p>
+        <p>Plumicast also caches recent forecast responses on device so the app opens instantly and the widgets have something to show when the network is slow.</p>
+
+        <h3>Widget data sharing on your device</h3>
+        <p>To show advice in the widgets, Plumicast writes the names of your places, their forecast, the clothes and your Pro status to a storage area shared by the app and its widgets. It stays on your device and other apps cannot read it.</p>
+
+        <h3>This website</h3>
+        <p>The start page opens in German if your browser prefers German. If you choose a language or a light or dark look yourself, your browser remembers that choice on your device. It is not sent to us. The website uses no cookies and no analytics.</p>
+        <h3>Purchases</h3>
+        <p>Plumicast Pro is purchased through the Apple App Store or Android Play Store and is a monthly or yearly subscription, or a one-time purchase where offered. Apple/Google handles payment and sends Plumicast a receipt so the app can confirm your entitlement. We never see your payment details, Apple ID, or billing address. Your entitlement is cached locally (purchase date in encrypted keychain storage, tier cache in local app storage) so the app can keep your Pro features unlocked offline. Plumicast does not use any third party subscription platform such as RevenueCat or Superwall.</p>
+
+        <h2>Weather data providers</h2>
+        <p><strong>Apple WeatherKit</strong> provides every forecast. On iPhone and iPad, the app asks Apple directly. On Android, it asks our own server, which passes the coordinates on to Apple. Our server runs at Cloudflare. It keeps a forecast for 15 minutes under the coordinates of the place, so it does not have to ask Apple again, and does not record who asked. It uses your IP address only to limit how many requests one connection can make.</p>
+        <p><strong>Open-Meteo</strong> provides air quality and time zones for the places you look at on iPhone and iPad. The Android app does not use it.</p>
+        <p>They receive the coordinates of the place, without your name or any account. As with any internet request, a service your device contacts directly can also see your IP address. On Android that is our server at Cloudflare, not Apple. Their own privacy terms apply: <a href="https://www.apple.com/legal/privacy/data/en/weather/">apple.com/legal/privacy/data/en/weather</a> and <a href="https://open-meteo.com/en/terms">open-meteo.com/en/terms</a>.</p>
+        <p><strong>Place search:</strong> on iPhone and iPad, what you type is sent to Apple. If Apple's search is not available, it is sent to Open-Meteo. On Android it goes to the place search of your system, which on most phones is Google's. To show the name of your current location, its coordinates are sent to the place name service of your system.</p>
+
+        <h2>What Plumicast does not do</h2>
+        <ul>
+            <li>No analytics SDKs. No Firebase, Google Analytics, Mixpanel, Amplitude, PostHog, Segment, or similar.</li>
+            <li>No advertising, no ad tracking, no Advertising Identifier (IDFA). Plumicast does not present an App Tracking Transparency prompt because it does not track.</li>
+            <li>No crash reporting service sending data off device. No Sentry, Bugsnag, Crashlytics, or similar.</li>
+            <li>No third party subscription platform. No RevenueCat, Superwall, Adapty, or similar.</li>
+            <li>No selling, renting, or sharing of personal information with third parties for marketing.</li>
+        </ul>
+
+        <h2>Children</h2>
+        <p>Plumicast is rated 4+ and is suitable for all ages. It does not knowingly collect personal information from anyone, children included.</p>
+
+        <h2>Your choices</h2>
+        <ul>
+            <li><strong>Location:</strong> grant, deny, or revoke When In Use or Always permission at any time from iOS Settings &rsaquo; Privacy &amp; Security &rsaquo; Location Services &rsaquo; Plumicast, or on Android in the app's permissions. Denying location still lets you use Plumicast with searched places.</li>
+            <li><strong>Saved data:</strong> remove saved places and preferences from within the app, or uninstall Plumicast to remove the app's stored data.</li>
+            <li><strong>Subscriptions:</strong> manage or cancel Plumicast Pro from iOS Settings &rsaquo; your name &rsaquo; Subscriptions, or on Android in Google Play &rsaquo; your profile &rsaquo; Payments &amp; subscriptions.</li>
+        </ul>
+
+        <h2>Changes to this policy</h2>
+        <p>If we add features that change how data is handled, we will update this page and bump the "last updated" date above.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about privacy? Email <a href="mailto:support@plumicast.app?subject=Plumicast%20privacy">support@plumicast.app</a>.</p>
+    </main>
+</body>
+</html>

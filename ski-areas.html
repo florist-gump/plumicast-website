@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon-32.png?v=2">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#322B4C">
+    <meta name="theme-color" content="#FBD3B8">
+    <script src="./site.js"></script>
+    <link rel="stylesheet" href="./styles.css">
+    <title>Ski area list | Plumicast</title>
+    <meta name="description" content="A free list of about 3,800 downhill ski areas with the height of their lowest and highest lift stations, as JSON under the ODbL.">
+    <link rel="canonical" href="https://plumicast.app/ski-areas.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://plumicast.app/ski-areas.html">
+    <meta property="og:title" content="Ski area list | Plumicast">
+    <meta property="og:description" content="A free list of about 3,800 downhill ski areas with the height of their lowest and highest lift stations, as JSON under the ODbL.">
+    <meta property="og:image" content="https://plumicast.app/assets/og-image.png">
+</head>
+<body>
+    <header class="page-top">
+        <div class="container">
+            <nav class="nav">
+                <a href="./index.html">Plumicast</a>
+                <div class="nav-links">
+                    <a href="./privacy.html">Privacy</a>
+                    <a href="./terms.html">Terms</a>
+                </div>
+            </nav>
+            <h1>Ski area list</h1>
+        </div>
+    </header>
+    <main class="container page">
+        <p>Plumicast finds ski areas and the height of their lifts with this list of about 3,800 downhill areas. You can download it and use it yourself.</p>
+        <p><a href="./data/ski-areas.json" download>Download the list</a> (JSON, about 400 KB)</p>
+
+        <h2>Licence and credit</h2>
+        <p>The list is made available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL) 1.0</a>. If you share it or a changed version of it, keep this licence and the credit.</p>
+        <p>Data from <a href="https://openskidata.org/">OpenSkiData</a> / <a href="https://openskimap.org/">OpenSkiMap.org</a>, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), Skimap.org, Who's On First, &copy; Mapterhorn.</p>
+
+        <h2>What we changed</h2>
+        <p>The list is a shortened version of the ski areas and lifts published by OpenSkiData. It has only downhill areas with working lifts and one readable name for each. Every way into an area has its lowest lift station, and the highest one within 10 km.</p>
+
+        <h2>What is in it</h2>
+        <p>Each ski area is one row with four entries, the areas with the most lifts first:</p>
+        <ul>
+            <li>Name</li>
+            <li>Region</li>
+            <li>Other names and nearby towns</li>
+            <li>Ways in, each with latitude, longitude and height in metres of the lowest lift station, then the same for the highest one</li>
+        </ul>
+    </main>
+</body>
+</html>

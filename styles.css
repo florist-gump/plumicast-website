@@ -1,0 +1,836 @@
+/* Figtree, the app's font, served from this site. No font service is asked. */
+@font-face { font-family: Figtree; font-weight: 400; font-display: swap; src: url("assets/fonts/Figtree_400Regular.ttf") format("truetype"); }
+@font-face { font-family: Figtree; font-weight: 500; font-display: swap; src: url("assets/fonts/Figtree_500Medium.ttf") format("truetype"); }
+@font-face { font-family: Figtree; font-weight: 600; font-display: swap; src: url("assets/fonts/Figtree_600SemiBold.ttf") format("truetype"); }
+
+/* The app's colours, from src/constants/colors.ts. tests/website.test.ts compares them. */
+:root {
+    --ink: #33283A;
+    --ink-soft: #5A4A5E;
+    --cream: #FFF9F6;
+    --cream-deep: #F3E6E1;
+    --line: #E9DBD6;
+    --night: #1E1A2C;
+    --white: #FFFFFF;
+    --field: #FBD3B8;
+    --mild: #C9B08A;
+    --warm: #F2A873;
+    --rain: #6F8FC4;
+
+    --card: var(--white);
+    --solid: var(--ink);
+    --solid-hover: var(--night);
+    --on-solid: var(--white);
+    --phone: var(--night);
+
+    --field-radius: 40px;
+    --card-radius: 24px;
+    --page-padding: 24px;
+    --shadow: 0 18px 44px rgba(51, 40, 58, 0.16);
+}
+
+/* The app's dark look. Without one of its own, some browsers invert the page, and Plumi turns black. */
+:root {
+    color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --ink: #F5EEF5;
+        --ink-soft: #C4B8D2;
+        --cream: #1E1A2C;
+        --cream-deep: #3A3256;
+        --line: #3B3454;
+        --field: #322B4C;
+        --rain: #86A6DC;
+
+        --card: #2A2440;
+        --solid-hover: var(--ink-soft);
+        --on-solid: #33283A;
+        --phone: #3B3454;
+        --shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+    }
+}
+
+/* The same again for visitors who choose dark themselves (site.js). */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --ink: #F5EEF5;
+    --ink-soft: #C4B8D2;
+    --cream: #1E1A2C;
+    --cream-deep: #3A3256;
+    --line: #3B3454;
+    --field: #322B4C;
+    --rain: #86A6DC;
+
+    --card: #2A2440;
+    --solid-hover: var(--ink-soft);
+    --on-solid: #33283A;
+    --phone: #3B3454;
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Figtree, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 600;
+    text-wrap: balance;
+}
+
+p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+}
+
+/* ── Top: the colour field of the app's home screen ── */
+
+.hero {
+    --phones: 640px;
+    position: relative;
+    overflow: hidden;
+    padding: 12px 0 24px;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* The field ends behind the phones, as it does on the phones themselves. */
+.hero-content::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 780px;
+    background: var(--field);
+    border-radius: 0 0 var(--field-radius) var(--field-radius);
+}
+
+.logo-text {
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.hero-kicker {
+    margin: 2px 0 20px;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.hero-mascot {
+    display: block;
+    width: 232px;
+    height: auto;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-6px); }
+}
+
+.tagline {
+    margin: 20px 0 10px;
+    font-size: clamp(2.1rem, 5.4vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+}
+
+.sub-tagline {
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+    text-wrap: balance;
+}
+
+/* ── Phones ── */
+
+.hero-visual-row {
+    position: relative;
+    max-width: 860px;
+    height: var(--phones);
+    margin: 44px auto 0;
+}
+
+.phone-frame {
+    position: absolute;
+    bottom: 0;
+    width: 244px;
+    aspect-ratio: 1206 / 2622;
+    padding: 6px;
+    border-radius: 40px;
+    background: var(--phone);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.phone-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 34px;
+}
+
+.phone-frame.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.phone-frame[data-slot="left"] {
+    left: 20px;
+}
+
+.phone-frame[data-slot="center"] {
+    left: 50%;
+    width: 288px;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.phone-frame[data-slot="right"] {
+    right: 20px;
+}
+
+.carousel-captions {
+    position: relative;
+    max-width: 860px;
+    margin: 22px auto 0;
+}
+
+.carousel-captions-row {
+    position: absolute;
+    inset: 0 0 auto;
+    display: grid;
+    grid-template-columns: 244px 288px 244px;
+    justify-content: space-between;
+    padding: 0 20px;
+    text-align: center;
+    font-weight: 500;
+    color: var(--ink-soft);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.carousel-captions-row.visible {
+    position: relative;
+    opacity: 1;
+}
+
+.carousel-caption-mobile {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: opacity 0.4s ease;
+}
+
+.picture-note {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+/* A large area to tap around a small dot. */
+.carousel-dot {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.carousel-dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--ink);
+    opacity: 0.25;
+    transition: width 0.3s, opacity 0.3s;
+}
+
+.carousel-dot.active::before {
+    width: 24px;
+    opacity: 1;
+}
+
+/* ── Buttons ── */
+
+.cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 28px;
+    border-radius: 28px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background: var(--solid);
+    color: var(--on-solid);
+}
+
+.btn-primary:hover {
+    background: var(--solid-hover);
+}
+
+.btn-secondary {
+    background: var(--cream-deep);
+    color: var(--ink);
+}
+
+.btn-secondary:hover {
+    background: var(--line);
+}
+
+/* ── Sections ── */
+
+.meet-plumi-section,
+.workflow-section,
+.features-section {
+    padding: 80px 0 0;
+}
+
+.section-intro {
+    max-width: 640px;
+    margin-bottom: 32px;
+}
+
+.section-kicker {
+    margin-bottom: 4px;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.section-title {
+    font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+    margin-top: 10px;
+    font-size: 1.125rem;
+    color: var(--ink-soft);
+    text-wrap: balance;
+}
+
+/* ── Every kind of weather ── */
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mood img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ── How it works: the app's timeline, lying down ── */
+
+.workflow-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.workflow-step {
+    --rail: 10px;
+    padding: calc(var(--rail) + 22px) 32px 0 0;
+    background: linear-gradient(var(--rail-color), var(--rail-color)) top left / 100% var(--rail) no-repeat;
+}
+
+.workflow-step:nth-child(1) { --rail-color: var(--mild); border-radius: 5px 0 0 5px; }
+.workflow-step:nth-child(2) { --rail-color: var(--warm); }
+.workflow-step:nth-child(3) { --rail-color: var(--rain); border-radius: 0 5px 5px 0; }
+
+.workflow-number {
+    margin-bottom: 2px;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.workflow-step h3,
+.feature-card h2 {
+    margin-bottom: 6px;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.workflow-step p,
+.feature-card p {
+    color: var(--ink-soft);
+}
+
+/* ── Features ── */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.feature-card {
+    padding: 28px 26px 30px;
+    border-radius: var(--card-radius);
+    background: var(--card);
+}
+
+.feature-art {
+    display: block;
+    width: auto;
+    height: 68px;
+    margin-bottom: 22px;
+}
+
+/* ── Footer ── */
+
+.footer {
+    margin-top: 80px;
+    padding: 28px 0 36px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--ink-soft);
+}
+
+.footer-links a {
+    display: inline-block;
+    padding: 8px 0;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.footer-links .dot {
+    margin: 0 10px;
+}
+
+.footer-copyright {
+    margin-top: 4px;
+    font-size: 0.9375rem;
+}
+
+/* ── Privacy, terms, support ── */
+
+.page-top {
+    padding: 16px 0 40px;
+    background: var(--field);
+    border-radius: 0 0 var(--field-radius) var(--field-radius);
+}
+
+.page-top .container,
+.page {
+    max-width: 768px;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 36px;
+}
+
+.nav a {
+    display: inline-block;
+    padding: 10px 0;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-nav {
+    justify-content: flex-end;
+    margin-bottom: 0;
+}
+
+/* ── Menus for language and light or dark ── */
+
+.menu {
+    position: relative;
+}
+
+.menu summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu summary:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.menu-items {
+    position: absolute;
+    z-index: 2;
+    top: 100%;
+    right: 0;
+    min-width: 148px;
+    padding: 6px;
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.menu-items a,
+.menu-items button {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    background: none;
+    font: inherit;
+    font-weight: 500;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.menu-items a:hover,
+.menu-items button:hover {
+    background: var(--cream-deep);
+    text-decoration: none;
+}
+
+.menu-items [aria-current="true"],
+.menu-items [aria-pressed="true"] {
+    font-weight: 600;
+    background: var(--cream-deep);
+}
+
+.page-top h1 {
+    font-size: clamp(2.1rem, 5.4vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.page {
+    padding-top: 36px;
+    padding-bottom: 80px;
+}
+
+.page h2 {
+    margin: 44px 0 10px;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+}
+
+.page h3 {
+    margin: 28px 0 6px;
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+.page p,
+.page ul {
+    margin: 0 0 14px;
+    line-height: 1.6;
+}
+
+.page ul {
+    padding-left: 22px;
+}
+
+.page li {
+    margin-bottom: 6px;
+}
+
+.page .muted {
+    margin-bottom: 20px;
+    color: var(--ink-soft);
+}
+
+.page a {
+    color: var(--ink);
+    font-weight: 500;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.page .btn {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.page .btn-primary {
+    color: var(--on-solid);
+}
+
+/* ── Guides and press ── */
+
+.page table {
+    width: 100%;
+    margin: 24px 0 28px;
+    border-collapse: collapse;
+}
+
+.page th,
+.page td {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.page th {
+    width: 124px;
+    padding-right: 16px;
+    font-weight: 600;
+}
+
+.page thead th:last-child {
+    width: auto;
+}
+
+.page thead th {
+    padding: 0 0 8px;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.guide th span {
+    display: block;
+    font-weight: 400;
+    color: var(--ink-soft);
+}
+
+.page .kit,
+.page .press-pictures {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.page .kit {
+    gap: 12px 8px;
+}
+
+.kit li {
+    width: 96px;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25;
+}
+
+.kit img {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.page .press-pictures {
+    gap: 24px;
+    align-items: flex-end;
+}
+
+.press-pictures li {
+    width: 132px;
+    margin: 0;
+    font-size: 0.9375rem;
+}
+
+.press-pictures img {
+    display: block;
+    height: auto;
+    margin-bottom: 8px;
+    border-radius: 16px;
+}
+
+/* ── Smaller screens ── */
+
+@media (max-width: 900px) {
+    .hero {
+        padding-top: 8px;
+    }
+
+    .hero-content::before {
+        height: 640px;
+    }
+
+    .hero-mascot {
+        width: 184px;
+    }
+
+    .hero-kicker {
+        margin-bottom: 14px;
+    }
+
+    .hero-visual-row {
+        width: 270px;
+        height: 586px;
+        margin-top: 32px;
+    }
+
+    .phone-frame[data-slot] {
+        left: 0;
+        right: auto;
+        width: 100%;
+        transform: none;
+    }
+
+    /* Pictures that don't take turns: only the middle one fits. */
+    .hero-visual-row.still .phone-frame:not([data-slot="center"]) {
+        display: none;
+    }
+
+    .carousel-captions {
+        display: none;
+    }
+
+    .carousel-caption-mobile {
+        display: block;
+    }
+
+    .mood-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .page th:first-child {
+        width: 88px;
+        padding-right: 8px;
+    }
+
+    .meet-plumi-section,
+    .workflow-section,
+    .features-section {
+        padding-top: 64px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .mood-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    /* Upright again, as in the app. */
+    .workflow-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .workflow-step {
+        padding: 0 0 30px 30px;
+        background-size: var(--rail) 100%;
+    }
+
+    .workflow-step:nth-child(1) { border-radius: 5px 5px 0 0; }
+    .workflow-step:nth-child(3) { padding-bottom: 6px; border-radius: 0 0 5px 5px; }
+
+    .features {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-mascot {
+        animation: none;
+    }
+
+    .phone-frame,
+    .carousel-captions-row,
+    .carousel-caption-mobile {
+        transition: none;
+    }
+}

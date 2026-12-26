@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plumicast: the weather app that tells you what to wear</title>
+    <meta name="description" content="What to wear and what to pack for everything you do today: work, a run, a ride, a day of skiing. A weather app for iPhone, without account or ads.">
+    <link rel="canonical" href="https://plumicast.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://plumicast.app/">
+    <meta property="og:title" content="Plumicast: the weather app that tells you what to wear">
+    <meta property="og:description" content="What to wear and what to pack for everything you do today: work, a run, a ride, a day of skiing. A weather app for iPhone, without account or ads.">
+    <meta property="og:image" content="https://plumicast.app/assets/og-image.png">
+    <link rel="alternate" hreflang="en" href="https://plumicast.app/">
+    <link rel="alternate" hreflang="de" href="https://plumicast.app/de.html">
+    <link rel="icon" type="image/png" href="assets/favicon-32.png?v=2">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#322B4C">
+    <meta name="theme-color" content="#FBD3B8">
+    <script src="./site.js"></script>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <nav class="nav hero-nav">
+                <div class="nav-links">
+                    <details class="menu">
+                        <summary>Language</summary>
+                        <div class="menu-items">
+                            <a href="./index.html" hreflang="en" lang="en" data-language="en" aria-current="true">English</a>
+                            <a href="./de.html" hreflang="de" lang="de" data-language="de">Deutsch</a>
+                        </div>
+                    </details>
+                </div>
+            </nav>
+            <div class="hero-content">
+                <p class="logo-text">Plumicast</p>
+                <p class="hero-kicker">Meet Plumi</p>
+                <img class="hero-mascot" src="assets/plumi/plumi.svg" alt="Plumi, a small calm cloud" width="260" height="208" decoding="async">
+                <h1 class="tagline">What to wear and pack for your day</h1>
+                <p class="sub-tagline">A weather app for days with more than one plan: work at eight, a run at six. It shows the clothes for both.</p>
+            </div>
+
+            <div class="hero-visual-row">
+                <!-- Group 1: Outfit hero, activity planner, tomorrow -->
+                <div class="phone-frame visible" data-slot="left" data-group="0">
+                    <img src="screenshots/2.png" alt="Plumicast - The right kit for your sport" decoding="async" width="640" height="1391">
+                </div>
+                <div class="phone-frame visible" data-slot="center" data-group="0">
+                    <img src="screenshots/1.png" alt="Plumicast - What to wear, not just weather" decoding="async" width="640" height="1391">
+                </div>
+                <div class="phone-frame visible" data-slot="right" data-group="0">
+                    <img src="screenshots/3.png" alt="Plumicast - Tomorrow, the evening before" decoding="async" width="640" height="1391">
+                </div>
+                <!-- Group 2: Widget, Ski area, Weather details -->
+                <div class="phone-frame" data-slot="left" data-group="1">
+                    <img src="screenshots/4.png" alt="Plumicast - Right on your home screen" loading="lazy" decoding="async" width="640" height="1391">
+                </div>
+                <div class="phone-frame" data-slot="center" data-group="1">
+                    <img src="screenshots/7.png" alt="Plumicast - Ski by the weather up there" loading="lazy" decoding="async" width="640" height="1391">
+                </div>
+                <div class="phone-frame" data-slot="right" data-group="1">
+                    <img src="screenshots/6.png" alt="Plumicast - All the details you need" loading="lazy" decoding="async" width="640" height="1391">
+                </div>
+            </div>
+
+            <div class="carousel-captions" id="carousel-captions">
+                <div class="carousel-captions-row visible" data-group="0">
+                    <span>The right kit for your sport</span>
+                    <span>What to wear, not just weather</span>
+                    <span>Tomorrow, the evening before</span>
+                </div>
+                <div class="carousel-captions-row" data-group="1">
+                    <span>Right on your home screen</span>
+                    <span>Ski by the weather up there</span>
+                    <span>All the details you need</span>
+                </div>
+            </div>
+            <p class="carousel-caption-mobile" id="carousel-caption-mobile">The right kit for your sport</p>
+
+            <div class="carousel-dots">
+                <button class="carousel-dot active" data-group="0" aria-label="Show screenshots 1-3"></button>
+                <button class="carousel-dot" data-group="1" aria-label="Show screenshots 4-6"></button>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="https://apps.apple.com/app/id6762191114" class="btn btn-primary">
+                    <svg viewBox="0 0 384 512" width="20" height="20" fill="currentColor" aria-hidden="true">
+                        <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 52.3-11.4 69.5-34.3z"/>
+                    </svg>
+                    Download on the App Store
+                </a>
+                <a href="android-beta.html" class="btn btn-secondary">
+                    <svg viewBox="0 0 576 512" width="20" height="20" fill="currentColor" aria-hidden="true">
+                        <path d="M420.55,301.93a24,24,0,1,1,24-24,24,24,0,0,1-24,24m-265.1,0a24,24,0,1,1,24-24,24,24,0,0,1-24,24m273.7-144.48,47.94-83a10,10,0,1,0-17.27-9.94l-48.35,84a302.3,302.3,0,0,0-246.94,0l-48.35-84a10,10,0,1,0-17.27,9.94l47.94,83C64.53,202.22,8.24,285.55,0,384H576c-8.24-98.45-64.54-181.78-146.85-226.55"/>
+                    </svg>
+                    Try the Android beta
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Meet Plumi -->
+    <section class="meet-plumi-section">
+        <div class="container">
+            <div class="section-intro">
+                <h2 class="section-title">Every kind of weather</h2>
+                <p class="section-subtitle">Plumi shows how it feels outside. The clothes next to Plumi are the ones to put on.</p>
+            </div>
+            <ul class="mood-grid" aria-label="Clothes for different weather">
+                <li class="mood"><img src="assets/plumi/hot.svg" alt="Hot: big sun, Plumi melts a little. T-shirt, shorts and sunglasses" loading="lazy" width="256" height="256"></li>
+                <li class="mood"><img src="assets/plumi/mild.svg" alt="Mild: the sun peeks out behind Plumi. Long-sleeved shirt, trousers and a jacket" loading="lazy" width="256" height="256"></li>
+                <li class="mood"><img src="assets/plumi/windy.svg" alt="Windy: leaves fly and Plumi leans into it. Sweater, trousers and a windbreaker" loading="lazy" width="256" height="256"></li>
+                <li class="mood"><img src="assets/plumi/rain.svg" alt="Rain: it pours around Plumi. Rain jacket, trousers and an umbrella" loading="lazy" width="256" height="256"></li>
+                <li class="mood"><img src="assets/plumi/snow.svg" alt="Snow: Plumi huddles up in the snow. Winter coat, scarf and gloves" loading="lazy" width="256" height="256"></li>
+                <li class="mood"><img src="assets/plumi/storm.svg" alt="Thunderstorm: lightning and a dark cloud behind Plumi. Fleece, rain jacket and waterproof shoes" loading="lazy" width="256" height="256"></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="workflow-section">
+        <div class="container">
+            <div class="section-intro">
+                <p class="section-kicker">How It Works</p>
+                <h2 class="section-title">Open, glance, layer up</h2>
+            </div>
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="workflow-number">1</div>
+                    <h3>Open the app</h3>
+                    <p>You see what to wear right now, and when that changes later in the day.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="workflow-number">2</div>
+                    <h3>Doing sport?</h3>
+                    <p>Pick the sport and the time, or let Plumicast suggest the best time to go.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="workflow-number">3</div>
+                    <h3>Grab and go</h3>
+                    <p>An outfit, plus what to take along for later.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-intro">
+                <p class="section-kicker">Features</p>
+                <h2 class="section-title">More than a forecast</h2>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <img class="feature-art" src="assets/features/day.svg" alt="" loading="lazy" width="336" height="96">
+                    <h2>Your day in one line</h2>
+                    <p>From now until tonight: when it turns cold, when the rain starts, and what to wear or pack for it.</p>
+                </div>
+
+                <div class="feature-card">
+                    <img class="feature-art" src="assets/features/outfit.svg" alt="" loading="lazy" width="336" height="96">
+                    <h2>Outfit and extras</h2>
+                    <p>A full outfit you can actually put on, plus the extras to grab on the way out. Umbrella, sunscreen, gloves when they matter.</p>
+                </div>
+
+                <div class="feature-card">
+                    <img class="feature-art" src="assets/features/sport.svg" alt="" loading="lazy" width="336" height="96">
+                    <h2>Running at 18:00?</h2>
+                    <p>12 sports, from running to rowing. The right kit for the exact hour, and the best time to start. Skiing goes by the weather at the top of the lifts.</p>
+                </div>
+
+                <div class="feature-card">
+                    <img class="feature-art" src="assets/features/warmth.svg" alt="" loading="lazy" width="216" height="96">
+                    <h2>Run hot or cold? It adapts</h2>
+                    <p>Tell Plumicast once whether you run warm, normal, or cold. Every recommendation shifts with you.</p>
+                </div>
+
+                <div class="feature-card">
+                    <img class="feature-art" src="assets/features/places.svg" alt="" loading="lazy" width="216" height="96">
+                    <h2>All your places</h2>
+                    <p>Home, the office, the trailhead, wherever. Save the places you care about and swipe between them.</p>
+                </div>
+
+                <div class="feature-card">
+                    <img class="feature-art" src="assets/features/widget.svg" alt="" loading="lazy" width="96" height="96">
+                    <h2>Home screen widgets</h2>
+                    <p>What to wear and what to take along, right on your home screen. Part of Plumicast Pro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <span class="dot">&middot;</span>
+                <a href="terms.html">Terms of Service</a>
+                <span class="dot">&middot;</span>
+                <a href="guides.html">Guides</a>
+                <span class="dot">&middot;</span>
+                <a href="press.html">Press</a>
+                <span class="dot">&middot;</span>
+                <a href="mailto:support@plumicast.app?subject=Plumicast%20support">Support</a>
+            </p>
+            <p class="footer-copyright">&copy; 2026 Plumicast. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const frames = document.querySelectorAll('.phone-frame');
+            const dots = document.querySelectorAll('.carousel-dot');
+            const captionRows = document.querySelectorAll('.carousel-captions-row');
+            const mobileCaption = document.getElementById('carousel-caption-mobile');
+            const isMobile = window.matchMedia('(max-width: 900px)');
+
+            const MOBILE_CAPTIONS = [
+                'The right kit for your sport',
+                'What to wear, not just weather',
+                'Tomorrow, the evening before',
+                'Right on your home screen',
+                'Ski by the weather up there',
+                'All the details you need'
+            ];
+
+            let currentGroup = 0;
+            let currentMobileIndex = 0;
+            let timer = null;
+
+            function updateDesktopCaptions(group) {
+                captionRows.forEach(row => {
+                    row.classList.toggle('visible', parseInt(row.dataset.group) === group);
+                });
+            }
+
+            function updateMobileCaption(index) {
+                if (!mobileCaption) return;
+                mobileCaption.style.opacity = '0';
+                setTimeout(() => {
+                    mobileCaption.textContent = MOBILE_CAPTIONS[index] || '';
+                    mobileCaption.style.opacity = '1';
+                }, 300);
+            }
+
+            function showGroup(group) {
+                frames.forEach(f => {
+                    f.classList.toggle('visible', parseInt(f.dataset.group) === group);
+                });
+                dots.forEach(d => {
+                    d.classList.toggle('active', parseInt(d.dataset.group) === group);
+                });
+                currentGroup = group;
+                updateDesktopCaptions(group);
+            }
+
+            function showMobileSlide(index) {
+                frames.forEach((f, i) => {
+                    f.classList.toggle('visible', i === index);
+                });
+                const dotGroup = index < 3 ? 0 : 1;
+                dots.forEach(d => {
+                    d.classList.toggle('active', parseInt(d.dataset.group) === dotGroup);
+                });
+                updateMobileCaption(index);
+                currentMobileIndex = index;
+            }
+
+            function startDesktopCarousel() {
+                clearInterval(timer);
+                showGroup(currentGroup);
+                timer = setInterval(() => {
+                    showGroup((currentGroup + 1) % 2);
+                }, 8000);
+            }
+
+            function startMobileCarousel() {
+                clearInterval(timer);
+                showMobileSlide(currentMobileIndex);
+                timer = setInterval(() => {
+                    showMobileSlide((currentMobileIndex + 1) % frames.length);
+                }, 6000);
+            }
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const group = parseInt(dot.dataset.group);
+                    if (isMobile.matches) {
+                        showMobileSlide(group * 3);
+                        clearInterval(timer);
+                        timer = setInterval(() => {
+                            showMobileSlide((currentMobileIndex + 1) % frames.length);
+                        }, 6000);
+                    } else {
+                        showGroup(group);
+                        clearInterval(timer);
+                        timer = setInterval(() => {
+                            showGroup((currentGroup + 1) % 2);
+                        }, 8000);
+                    }
+                });
+            });
+
+            function initCarousel() {
+                if (isMobile.matches) {
+                    startMobileCarousel();
+                } else {
+                    startDesktopCarousel();
+                }
+            }
+
+            isMobile.addEventListener('change', initCarousel);
+            initCarousel();
+        });
+    </script>
+</body>
+</html>
